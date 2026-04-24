@@ -1,0 +1,31 @@
+spring:
+  profiles:
+    active: local
+  application:
+    name: project1
+  datasource:
+    url: jdbc:h2:tcp://localhost/~/project1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+  h2:
+    console:
+      enabled: true
+
+
+kakao:
+  client_id: 9b5e2716905908db40192f5076c10a84
+  redirect_uri: http://localhost:8080/callback
+  secret_id: bwMN7sESYsuQIgjGWDIvGj7YR1pvM9p2
+
+naver:
+  client_id: _gOXQlXjL8oCuukkUe6P
+  secret_id: vZt4TgnGSM
