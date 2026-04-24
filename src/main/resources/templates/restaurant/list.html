@@ -44,5 +44,13 @@
     </div>
 </div>
 
+<div th:if="${restaurantList != null}">
+    <a th:if="${page > 1}"
+       th:href="@{/restaurant/list(menu=${menu}, page=${page - 1})}">이전</a>
+    <span th:text="'  ' + ${page} + '페이지  '"></span>
+    <a th:if="${!restaurantList.meta.is_end}"
+       th:href="@{/restaurant/list(menu=${menu}, page=${page + 1})}">다음</a>
+</div>
+
 </body>
 </html>

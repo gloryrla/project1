@@ -17,19 +17,37 @@ public class KakaoLocalController {
 
     private final KakaoLocalService kakaoLocalService;
 
-    @GetMapping("/restaurant/list")
+/*    @GetMapping("/restaurant/list")
     public String list(@RequestParam(required = false) String menu, Model model) {
         log.info("menu = {}",  menu);
         if (menu != null && !menu.isBlank()) {
-            KakaoLocalResponseDto restaurantList = kakaoLocalService.getRestaurantList(menu);
+            KakaoLocalResponseDto restaurantList = kakaoLocalService.getRestaurantList(menu, 1);
             model.addAttribute("restaurantList", restaurantList);
+            model.addAttribute("menu", menu);
+            model.addAttribute("page", 1);
             return "restaurant/list";
 
         }
 
+        return "restaurant/search";
+    }*/
+
+     @GetMapping("/restaurant/list")
+    public String listPaging( @RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
+                        @RequestParam(required = false) String menu, Model model) {
+        if (menu != null && !menu.isBlank()) {
+            KakaoLocalResponseDto restaurantList = kakaoLocalService.getRestaurantList(menu, page);
+            model.addAttribute("restaurantList", restaurantList);
+            model.addAttribute("menu", menu);
+            model.addAttribute("page", page);
+            return "restaurant/list";
+
+        }
 
         return "restaurant/search";
     }
+
+
 
 
 }

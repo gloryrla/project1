@@ -22,7 +22,7 @@ public class KakaoLocalService {
     private static final Double Y = 35.1755091;
     private static final Integer RADIUS = 1500;
 
-    public KakaoLocalResponseDto getRestaurantList(String menu) {
+    public KakaoLocalResponseDto getRestaurantList(String menu, Integer page) {
         KakaoLocalResponseDto kakaoLocalResponseDto = WebClient.create("https://dapi.kakao.com").get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/v2/local/search/keyword")
@@ -31,6 +31,8 @@ public class KakaoLocalService {
                         .queryParam("x", X)
                         .queryParam("y", Y)
                         .queryParam("radius", RADIUS)
+                        .queryParam("page", page)
+                        .queryParam("size", 10)
                         .build())
                 .header(HttpHeaders.AUTHORIZATION, "KakaoAK " + clientId)
                 .retrieve()
